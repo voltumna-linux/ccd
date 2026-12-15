@@ -1,5 +1,5 @@
 IMAGE_INSTALL:append = " hwloc dmidecode starter \
-	numactl openblas gsl itpp libfftw libfftwf libfftwl \
+	openblas gsl itpp libfftw libfftwf libfftwl \
 	python3-pytango libfit tcpdump rsync netcat \
 	vlan libpylon caenvmelib kernel-module-a3818 a3818 \
 	libandor2 kernel-module-edt libpdv edt-utils \
