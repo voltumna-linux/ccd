@@ -3,7 +3,7 @@ IMAGE_INSTALL:append = " python3-pyelftools openblas-dev gsl-dev \
 	a3818-dev caenvmelib-dev libandor2-dev \
 	libpdv-dev libtucam-dev libdcam-dev numactl-dev \
 	libximc-dev libandor3-dev libbitflow-dev hdf5-dev \
-        xclib-dev boost-dev"
+        xclib-dev boost-dev screen tmux"
 
 IMAGE_INSTALL:append:rnm = " librnmshare-dev librnmdpdk-dev \
 	libbufferrt-dev"
