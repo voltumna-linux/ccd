@@ -29,4 +29,19 @@ QEMU_EXTRAOPTIONS_cascadelake-64 = " -cpu Cascadelake-Server,check=false"
 OPENBLAS_TARGET = "SKYLAKEX"
 
 ADDITIONAL_CCARGS = "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', '${QEMU_UNAVAILABLE_ISA}', '', d)}"
-QEMU_UNAVAILABLE_ISA = "-mno-avx512f"
+QEMU_UNAVAILABLE_ISA = " \
+-mno-avx512f \
+-mno-avx512cd \
+-mno-avx512dq \
+-mno-avx512bw \
+-mno-avx512vl \
+-mno-avx512ifma \
+-mno-avx512vbmi \
+-mno-avx512vbmi2 \
+-mno-avx512vnni \
+-mno-avx512bitalg \
+-mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avx512fp16 \
+"

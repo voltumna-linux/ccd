@@ -28,7 +28,24 @@ TUNE_PKGARCH:tune-zen5 = "zen5"
 PACKAGE_EXTRA_ARCHS:tune-zen5 = "${PACKAGE_EXTRA_ARCHS:tune-zen4} zen5"
 QEMU_EXTRAOPTIONS_zen5 = " -cpu EPYC,check=false"
 
-OPENBLAS_TARGET = "ZEN"
+# Zen4/Zen5 implement AVX-512 (double-pumped 256-bit): OpenBLAS has no ZEN2+
+# target, its SKYLAKEX kernels are the fastest that run natively on these cores.
+OPENBLAS_TARGET = "SKYLAKEX"
 
 ADDITIONAL_CCARGS = "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', '${QEMU_UNAVAILABLE_ISA}', '', d)}"
-QEMU_UNAVAILABLE_ISA = "-mno-avx512f"
+QEMU_UNAVAILABLE_ISA = " \
+-mno-avx512f \
+-mno-avx512cd \
+-mno-avx512dq \
+-mno-avx512bw \
+-mno-avx512vl \
+-mno-avx512ifma \
+-mno-avx512vbmi \
+-mno-avx512vbmi2 \
+-mno-avx512vnni \
+-mno-avx512bitalg \
+-mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avx512fp16 \
+"
