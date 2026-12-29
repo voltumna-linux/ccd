@@ -39,4 +39,8 @@ QEMU_UNAVAILABLE_ISA = " \
 -mno-avx512vbmi2 \
 -mno-avx512vnni \
 -mno-avx512bitalg \
+-mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avxvnni \
 "

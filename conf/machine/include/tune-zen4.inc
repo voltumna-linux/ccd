@@ -16,7 +16,7 @@ require conf/machine/include/tune-zen3.inc
 
 # Extra tune features
 TUNEVALID[zen4] = "Enable AMD x86 (64 bit) Zen 4 Core Architecture specific optimizations"
-TUNE_CCARGS .= "${@bb.utils.contains('TUNE_FEATURES', 'zen4', ' -march=znver4 -mtune=znver4 ${ADDITIONAL_ISA}', '', d)}"
+TUNE_CCARGS .= "${@bb.utils.contains('TUNE_FEATURES', 'zen4', ' -march=znver4 -mtune=znver4 ${ADDITIONAL_CCARGS}', '', d)}"
 TUNECONFLICTS[zen4] = "m32 mx32"
 
 # Extra tune selections
@@ -27,10 +27,16 @@ TUNE_PKGARCH:tune-zen4 = "zen4"
 PACKAGE_EXTRA_ARCHS:tune-zen4 = "${PACKAGE_EXTRA_ARCHS:tune-zen3} zen4"
 QEMU_EXTRAOPTIONS_zen4 = " -cpu EPYC,check=false"
 
-OPENBLAS_TARGET = "ZEN"
+# Zen4/Zen5 implement AVX-512 (double-pumped 256-bit): OpenBLAS has no ZEN2+
+# target, its SKYLAKEX kernels are the fastest that run natively on these cores.
+OPENBLAS_TARGET = "SKYLAKEX"
 
-ADDITIONAL_ISA = "${@bb.utils.contains('MACHINE_FEATURES', 'highly-optimized', '', ' ${ADVANCED_ISA}', d)}"
-ADVANCED_ISA = " \
+# The qemu CPU model used to execute target binaries at build time only
+# emulates a subset of Zen4: mask the rest while qemu-usermode is enabled.
+# Recipes that never run target code opt out of qemu-usermode and are built
+# with the full ISA.
+ADDITIONAL_CCARGS = "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', '${QEMU_UNAVAILABLE_ISA}', '', d)}"
+QEMU_UNAVAILABLE_ISA = " \
 -mno-avx \
 -mno-avx2 \
 -mno-avx512f \
@@ -44,5 +50,8 @@ ADVANCED_ISA = " \
 -mno-avx512vnni \
 -mno-avx512bitalg \
 -mno-avx512vpopcntdq \
+-mno-avx512bf16 \
+-mno-avx512vp2intersect \
+-mno-avxvnni \
 "
 
